@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <style>
+.neg{
+    width: 400px;
+    height: 400px;
+    float: left;
+    }
+.hoyr{
+    width:400px;
+    height: 400px;
+    float: left;
+}
+
+
+    </style>
+</head>
+<body><div>
+    <div class="neg">
+    <h2>Тоглогч 1</h2>
+    <img src="shoo_1.jpg" id="zurag1" style="width: 200px; height: 200px;"/>
+    <button id="darh1" onclick="hayh1()" style="width: 80px; height: 50px;">hayh</button>
+    <h1 id="niilber1">0</h1></div>
+
+    <div class="hoyr">
+    <h2>Тоглогч 2</h2>
+    <img src="shoo_1.jpg" id="zurag2" style="width: 200px; height: 200px;"/>
+    <button id="darh2" onclick="hayh2()" style="width: 80px; height: 50px;">hayh</button>
+    <h1 id="niilber2">0</h1></div>
+</div>
+    <h1 id="hariu"></h1>
+
+    <script>
+        let count1 = 0;
+        let count2 = 0;
+        let udaa1 = 0;
+        let udaa2 = 0;
+
+        function hayh1() {
+            let too = Math.floor(Math.random() * 6) + 1;
+            document.getElementById("zurag1").src = "shoo_" + too + ".jpg";
+            count1 += too;
+            udaa1++;
+            document.getElementById("niilber1").innerText = count1;
+            if (udaa1 == 3) {
+                document.getElementById("darh1").disabled = true;
+            }
+            shalgah();
+        }
+
+        function hayh2() {
+            let too = Math.floor(Math.random() * 6) + 1;
+            document.getElementById("zurag2").src = "shoo_" + too + ".jpg";
+            count2 += too;
+            udaa2++;
+            document.getElementById("niilber2").innerText = count2;
+            if (udaa2 == 3) {
+                document.getElementById("darh2").disabled = true;
+            }
+            shalgah();
+        }
+
+        function shalgah() {
+            if (udaa1 == 3 && udaa2 == 3) {
+                let hariu = document.getElementById("hariu");
+                if (count1 > count2) {
+                    hariu.innerText = "Тоглогч 1 хожлоо";
+                } else if (count2 > count1) {
+                    hariu.innerText = "Тоглогч 2 хожлоо";
+                } else {
+                    hariu.innerText = "Тэнцлээ";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
